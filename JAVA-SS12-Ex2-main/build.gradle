@@ -1,0 +1,61 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.0.5'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 're'
+version = '0.0.1-SNAPSHOT'
+description = 'JWA-SS12-HW2'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+//Trong Spring Boot, khi sử dụng các thư viện thuộc hệ sinh thái Spring, chúng ta
+// thường không cần phải khai báo rõ số phiên bản (version) vì Spring Boot đã cung cấp
+// một cơ chế gọi là Dependency Management.
+//
+//Cụ thể, Spring Boot sử dụng một “BOM” (Bill of Materials), trong đó đã định nghĩa sẵn
+// phiên bản phù hợp cho các thư viện. Khi chúng ta thêm dependency như spring-boot-starter-web
+// hoặc spring-boot-starter-validation, Gradle sẽ tự động lấy phiên bản tương thích từ BOM này.
+//
+//Cách làm này mang lại nhiều lợi ích. Thứ nhất, giúp đảm bảo tất cả các thư viện trong dự án
+// tương thích với nhau, tránh xung đột phiên bản. Thứ hai, giúp giảm bớt việc cấu hình thủ công
+// và hạn chế lỗi khi khai báo sai version. Cuối cùng, giúp việc nâng cấp hệ thống trở nên dễ dàng hơn,
+// vì chỉ cần nâng phiên bản Spring Boot là toàn bộ các thư viện liên quan cũng được cập nhật theo.
+//
+//Nhờ cơ chế này, lập trình viên chỉ cần quan tâm đến việc sử dụng thư viện, thay vì phải quản lý
+// chi tiết từng phiên bản như trước đây.
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+
+    // Lombok
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // Test
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    //1. implementation
+    //Dùng cho thư viện cần khi chạy chương trình
+    //Ví dụ: Validation → phải có khi app chạy
+
+    //2. compileOnly
+    //Chỉ dùng khi compile
+    //Không đưa vào file .jar
+    //Phù hợp với Lombok
+
+    //3. annotationProcessor
+    //Dùng để xử lý annotation lúc compile
+    //Lombok cần cái này để generate code (getter/setter)
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
